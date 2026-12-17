@@ -1,0 +1,149 @@
+.review-bar {
+	align-items: center;
+	background: #fff;
+	border-bottom: 1px solid var(--line);
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px 16px;
+	justify-content: space-between;
+	margin: 12px -32px 0;
+	padding: 10px 32px;
+	position: sticky;
+	top: 0;
+	z-index: 5;
+}
+.review-tools {
+	align-items: center;
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+}
+.review-bar button,
+.review-bar select,
+.review-bar input,
+.file-button,
+.review button,
+.review-note,
+.review-select,
+dialog header button {
+	background: #fff;
+	border: 1px solid #b3b7c4;
+	border-radius: 6px;
+	color: inherit;
+	font: inherit;
+	padding: 4px 10px;
+}
+.review-bar button,
+.file-button,
+.review button,
+dialog header button {
+	cursor: pointer;
+}
+#review-export {
+	background: #0b5fff;
+	border-color: #0b5fff;
+	color: #fff;
+	font-weight: 600;
+}
+#review-search {
+	min-width: 220px;
+}
+.review {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px;
+	margin: 0 12px 10px;
+}
+.review-note {
+	flex: 1 1 120px;
+	min-width: 0;
+}
+.review button[aria-pressed='true'][data-decision='adopt'] {
+	background: var(--edit);
+	border-color: var(--edit);
+	color: #fff;
+}
+.review button[aria-pressed='true'][data-decision='skip'] {
+	background: #b42318;
+	border-color: #b42318;
+	color: #fff;
+}
+.review button[aria-pressed='true'][data-decision='unsure'] {
+	background: var(--amb);
+	border-color: var(--amb);
+	color: #fff;
+}
+.card[data-decision='adopt'] {
+	box-shadow: inset 0 4px 0 var(--edit);
+}
+.card[data-decision='skip'] {
+	box-shadow: inset 0 4px 0 #b42318;
+	opacity: 0.8;
+}
+.card[data-decision='unsure'] {
+	box-shadow: inset 0 4px 0 var(--amb);
+}
+tr[data-decision='adopt'] td {
+	background: #eef8f1;
+}
+tr[data-decision='skip'] td {
+	background: #fdf0ee;
+}
+tr[data-decision='unsure'] td,
+tr[data-decision='capture'] td {
+	background: #fff6e5;
+}
+.review-cell {
+	min-width: 150px;
+}
+.review-cell .review-note {
+	display: block;
+	margin-top: 4px;
+	width: 100%;
+}
+[hidden] {
+	display: none !important;
+}
+dialog {
+	border: 0;
+	border-radius: 10px;
+	max-height: 96vh;
+	max-width: 1500px;
+	padding: 0;
+	width: 96vw;
+}
+dialog::backdrop {
+	background: rgba(20, 22, 32, 0.75);
+}
+dialog header {
+	align-items: center;
+	display: flex;
+	gap: 12px;
+	padding: 10px 16px;
+}
+dialog header #lightbox-position {
+	color: var(--muted);
+	flex: 1;
+}
+dialog img {
+	background: #f3f4f8;
+	border-block: 1px solid var(--line);
+	display: block;
+	max-height: 66vh;
+	object-fit: contain;
+	width: 100%;
+}
+dialog footer {
+	padding: 10px 16px 14px;
+}
+dialog .review {
+	margin: 10px 0 0;
+}
+.lightbox-info {
+	color: var(--muted);
+	font-size: 12px;
+}
+#lightbox-meta {
+	color: #1c1e2a;
+	font-weight: 600;
+}

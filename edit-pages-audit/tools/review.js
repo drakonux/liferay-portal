@@ -132,7 +132,9 @@
 				(filter === 'pending' ? !decision : decision === filter);
 			const matchesQuery =
 				!query ||
-				byId.get(id).cells.join(' ').toLowerCase().includes(query);
+				`${byId.get(id).cells.join(' ')} ${entry.note || ''}`
+					.toLowerCase()
+					.includes(query);
 
 			element.hidden = !(matchesFilter && matchesQuery);
 		}

@@ -73,6 +73,15 @@ dialog header button {
 	border-color: var(--amb);
 	color: #fff;
 }
+.review button.apply-template[aria-pressed='true'] {
+	background: #eef1f8;
+	border-color: #6b6f80;
+	font-weight: 600;
+}
+.review button.apply-template:disabled {
+	color: #6b6f80;
+	cursor: not-allowed;
+}
 .card[data-decision='adopt'] {
 	box-shadow: inset 0 4px 0 var(--edit);
 }

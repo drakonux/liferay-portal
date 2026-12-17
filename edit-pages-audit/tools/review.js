@@ -11,6 +11,19 @@
 		unsure: 'Unsure',
 	};
 	const byId = new Map(PAGES.map((page) => [page.id, page]));
+	const TEMPLATE = HEADER.indexOf('template');
+	const byTemplate = new Map();
+
+	for (const page of PAGES) {
+		const template = page.cells[TEMPLATE];
+
+		if (template) {
+			byTemplate.set(template, [
+				...(byTemplate.get(template) || []),
+				page,
+			]);
+		}
+	}
 
 	let state = {};
 
@@ -80,6 +93,26 @@
 					'aria-pressed',
 					String(button.dataset.decision === decision)
 				);
+			}
+
+			const apply = $('button[data-apply-template]', element);
+
+			if (apply) {
+				const siblings =
+					byTemplate.get(byId.get(id).cells[TEMPLATE]) || [];
+				const matching = siblings.filter(
+					(page) =>
+						decision && (state[page.id] || {}).decision === decision
+				).length;
+				const done = !!decision && matching === siblings.length;
+
+				apply.disabled = !decision;
+				apply.setAttribute('aria-pressed', String(done));
+				apply.textContent = !decision
+					? `Choose a decision to apply it to all ${siblings.length} with this template`
+					: done
+						? `✓ All ${siblings.length} with this template: ${LABELS[decision]}`
+						: `Apply "${LABELS[decision]}" to all ${siblings.length} with this template (${matching} so far)`;
 			}
 
 			const select = $('select.review-select', element);
@@ -152,8 +185,7 @@
 		if (apply) {
 			const id = apply.closest('[data-review-id]').dataset.reviewId;
 			const decision = (state[id] || {}).decision;
-			const column = HEADER.indexOf('template');
-			const template = byId.get(id).cells[column];
+			const template = byId.get(id).cells[TEMPLATE];
 
 			if (!decision) {
 				alert(
@@ -163,13 +195,21 @@
 				return;
 			}
 
-			for (const page of PAGES) {
-				if (page.cells[column] === template && page.id !== id) {
+			for (const page of byTemplate.get(template) || []) {
+				if (page.id !== id) {
 					state[page.id] = {
 						...(state[page.id] || {}),
 						at: new Date().toISOString(),
 						decision,
 					};
+				}
+			}
+
+			const group = apply.closest('.template-group');
+
+			if (group) {
+				for (const details of $$('details', group)) {
+					details.open = true;
 				}
 			}
 
